@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Preset A — Midnight Luxe (dark, deep blue/purple, gold accents) */
+:root {
+  --font-geist-sans: system-ui, -apple-system, sans-serif;
+  --font-geist-mono: ui-monospace, "Cascadia Code", monospace;
+  --quantum-bg: #0c0a14;
+  --quantum-surface: #14121e;
+  --quantum-glass: rgba(26, 22, 42, 0.6);
+  --quantum-glass-border: rgba(212, 175, 55, 0.12);
+  --quantum-neon: #d4af37;
+  --quantum-neon-alt: #4a3a6a;
+  --quantum-text: rgba(255, 255, 255, 0.94);
+  --quantum-muted: rgba(255, 255, 255, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--quantum-bg);
+  color: var(--quantum-text);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Noise overlay is applied via component; body stays clean for stacking context */
+.glass-panel {
+  background: var(--quantum-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--quantum-glass-border);
+}
+
+.neon-text {
+  color: var(--quantum-neon);
+  text-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+}
+
+/* Stagger children for GSAP */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 25s linear infinite;
+}
